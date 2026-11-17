@@ -63,7 +63,9 @@ reachable, AA contrast, tap targets at least 32 px.
 | `MCPRIG_PASSWORD` or `MCPRIG_PASSWORD_HASH` | login form, cookie session |
 | `MCPRIG_PROXY_SECRET` | a trusted proxy asserts the user in `MCPRIG_USER_HEADER` |
 
-Writes (`POST`/`PUT`/`PATCH`/`DELETE`) require an `Origin` header: a bare `curl`
-gets `403` until it sends one.
+Writes (`POST`/`PUT`/`PATCH`/`DELETE`) are checked against the `Host` allowlist and
+refuse a foreign `Origin`; a write carrying a session cookie must also carry its own
+`Origin` (`403` «не хватает заголовка Origin» without one), while a request without
+a cookie — a plain `curl`, a script — is served.
 
 Details: [`docs/en/panel.md`](https://github.com/akrhin/mcprig/blob/master/docs/en/panel.md).
